@@ -20,6 +20,45 @@ import detector as dtc
 from fast_detector import FastDetector
 
 st.set_page_config(page_title="TrafficLens", page_icon="🚦", layout="wide")
+
+st.markdown(
+    """
+    <style>
+    [data-testid="stTooltipContent"],
+    [data-testid="stTooltipHoverTarget"] + div,
+    [data-baseweb="tooltip"],
+    [data-baseweb="popover"],
+    div[role="tooltip"] {
+        background-color: #1e293b !important;
+        color: #f8fafc !important;
+        border-radius: 8px !important;
+        opacity: 1 !important;
+    }
+    [data-testid="stTooltipContent"] *,
+    [data-baseweb="tooltip"] *,
+    [data-baseweb="popover"] *,
+    div[role="tooltip"] * {
+        color: #f8fafc !important;
+        background-color: transparent !important;
+        opacity: 1 !important;
+    }
+    [data-testid="stToast"],
+    [data-testid="stToastContainer"] > div {
+        background-color: #1e293b !important;
+        color: #f8fafc !important;
+        border: 1px solid #475569 !important;
+        opacity: 1 !important;
+    }
+    [data-testid="stToast"] *,
+    [data-testid="stToastContainer"] * {
+        color: #f8fafc !important;
+        opacity: 1 !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 db.init_db()
 
 # ------------------------------------------------------------ settings
