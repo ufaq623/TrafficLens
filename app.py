@@ -1,6 +1,7 @@
 """trafficlens_app.py - TrafficLens interface made with Streamlit, pandas, numpy and OpenCV.
 Uses the teammate's files (analysis.py, database.py, detector.py) WITHOUT changing them.
 """
+import base64
 import datetime as dt
 import html
 import io
@@ -20,45 +21,6 @@ import detector as dtc
 from fast_detector import FastDetector
 
 st.set_page_config(page_title="TrafficLens", page_icon="🚦", layout="wide")
-
-st.markdown(
-    """
-    <style>
-    [data-testid="stTooltipContent"],
-    [data-testid="stTooltipHoverTarget"] + div,
-    [data-baseweb="tooltip"],
-    [data-baseweb="popover"],
-    div[role="tooltip"] {
-        background-color: #1e293b !important;
-        color: #f8fafc !important;
-        border-radius: 8px !important;
-        opacity: 1 !important;
-    }
-    [data-testid="stTooltipContent"] *,
-    [data-baseweb="tooltip"] *,
-    [data-baseweb="popover"] *,
-    div[role="tooltip"] * {
-        color: #f8fafc !important;
-        background-color: transparent !important;
-        opacity: 1 !important;
-    }
-    [data-testid="stToast"],
-    [data-testid="stToastContainer"] > div {
-        background-color: #1e293b !important;
-        color: #f8fafc !important;
-        border: 1px solid #475569 !important;
-        opacity: 1 !important;
-    }
-    [data-testid="stToast"] *,
-    [data-testid="stToastContainer"] * {
-        color: #f8fafc !important;
-        opacity: 1 !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
 db.init_db()
 
 # ------------------------------------------------------------ settings
@@ -150,6 +112,100 @@ a.outline,.st-key-export button{background:#fff !important;border:1.5px solid #0
 .b-moderate{background:#fef3c7;color:#92400e}
 .b-heavy{background:#fee2e2;color:#991b1b}
 .empty{color:#475569;text-align:center;padding:20px 0;font-size:13px}
+/* ===== responsive / mobile ===== */
+html{-webkit-text-size-adjust:100%}
+.stApp{overflow-x:hidden}
+.block-container{width:100%}
+.brand>div:last-child{min-width:0}
+.brand span{display:block}
+.steps{overflow:hidden}
+.step{white-space:nowrap}
+.line{flex:1 1 20px;min-width:12px;max-width:60px}
+.stat b{font-size:clamp(20px,5.5vw,28px);word-break:break-word}
+.st-key-thumbs button p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-key-thumbs [data-testid="stHorizontalBlock"]{flex-wrap:nowrap !important;gap:8px}
+.st-key-thumbs [data-testid="stColumn"],.st-key-thumbs [data-testid="column"]{min-width:0 !important;flex:1 1 0 !important}
+.st-key-run button,.st-key-save button{min-height:46px}
+.st-key-export button,a.outline{text-align:center}
+
+/* records as responsive rows */
+.rec-head,.rec{display:grid;grid-template-columns:2.2fr .9fr 2.6fr 1.1fr 1.2fr;gap:10px;align-items:center}
+.rec-head{padding:6px 2px;border-bottom:1px solid #d9deea;font-size:12px;font-weight:600;color:#475569}
+.rec{font-size:13px;color:#0f172a;padding:6px 2px}
+.rec .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec .vt{display:flex;flex-wrap:wrap;gap:5px}
+.rec .vt span{background:#eef0f5;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.rec .lb{display:none}
+[class*="st-key-row"] [data-testid="stHorizontalBlock"]{flex-wrap:nowrap !important;gap:8px;align-items:center}
+[class*="st-key-row"] [data-testid="stColumn"],[class*="st-key-row"] [data-testid="column"]{min-width:0 !important}
+[class*="st-key-row"] [data-testid="stColumn"]:first-child,[class*="st-key-row"] [data-testid="column"]:first-child{flex:1 1 auto !important;width:auto !important}
+[class*="st-key-row"] [data-testid="stColumn"]:last-child,[class*="st-key-row"] [data-testid="column"]:last-child{flex:0 0 76px !important;width:76px !important}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll-x img{display:block;width:100%;min-width:620px;height:auto}
+.hint{display:none;font-size:11px;color:#64748b;margin:2px 0 4px}
+
+/* tablets */
+@media (max-width:900px){
+  .block-container{margin-top:12px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+/* phones */
+@media (max-width:640px){
+  .stApp{background:#f4f5fa}
+  .block-container{margin-top:0 !important;border-radius:0;border:0;padding:12px 10px 28px !important}
+  div[data-testid="stVerticalBlockBorderWrapper"]{padding:4px 2px}
+  .brand b{font-size:16px}
+  .brand span{font-size:11px}
+
+  .st-key-hdr [data-testid="stHorizontalBlock"]{flex-wrap:wrap !important;gap:8px}
+  .st-key-hdr [data-testid="stColumn"],.st-key-hdr [data-testid="column"]{min-width:0 !important}
+  .st-key-hdr [data-testid="stColumn"]:first-child,.st-key-hdr [data-testid="column"]:first-child{flex:1 1 100% !important;width:100% !important}
+  .st-key-hdr [data-testid="stColumn"]:not(:first-child),.st-key-hdr [data-testid="column"]:not(:first-child){flex:1 1 calc(50% - 8px) !important;width:calc(50% - 8px) !important}
+  a.outline,.st-key-export button{display:block;width:100%;padding:11px 10px !important;font-size:14px !important}
+  .st-key-export{width:100%}
+  .st-key-export [data-testid="stDownloadButton"],.st-key-export div{width:100%}
+
+  .steps{gap:8px;padding:10px 12px}
+  .step:not(.active) .sl{display:none}
+  .step.active .sl{font-size:13px}
+  .line{flex:1 1 10px}
+
+  .stats{gap:10px;margin:12px 0}
+  .stat{padding:12px}
+  .stat small{font-size:11px}
+
+  [data-testid="stFileUploaderDropzone"]{padding:20px 10px}
+  .st-key-thumbs img{height:64px}
+  .st-key-thumbs button p{font-size:10px}
+  .st-key-viewer{height:auto;min-height:190px}
+  .st-key-viewer img{max-height:60vh}
+  .chip{font-size:12px;padding:6px 10px}
+  .rhead{flex-wrap:wrap;gap:6px}
+
+  .st-key-sample button,.st-key-unsample button{width:100%;padding:10px 14px !important}
+
+  /* record rows become cards */
+  .rec-head{display:none}
+  .rec{grid-template-columns:1fr auto;grid-template-areas:"nm st" "vt vt" "meta meta";gap:6px 10px;padding:8px 2px}
+  .rec .nm{grid-area:nm;font-size:14px}
+  .rec .st{grid-area:st;justify-self:end}
+  .rec .vt{grid-area:vt}
+  .rec .tm,.rec .cf{grid-area:meta;font-size:12px;color:#475569}
+  .rec .tm{justify-self:start}
+  .rec .cf{justify-self:end}
+  .rec .lb{display:inline;color:#64748b}
+  [class*="st-key-row"]{padding:8px 0}
+  [class*="st-key-row"] [data-testid="stColumn"]:last-child,[class*="st-key-row"] [data-testid="column"]:last-child{flex:0 0 64px !important;width:64px !important}
+  [class*="st-key-del"] button{min-height:40px}
+  .hint{display:block}
+}
+
+/* touch devices: no dragging, so say "tap" */
+@media (hover:none){
+  [data-testid="stFileUploaderDropzoneInstructions"]::before{content:"Tap to choose photos"}
+  [data-testid="stFileUploaderDropzone"] button{min-height:42px;padding:6px 18px}
+}
 </style>""", unsafe_allow_html=True)
 
 
@@ -271,7 +327,9 @@ if ss.get("toast"):
 rec_df, stats = get_records()
 
 # ------------------------------------------------------------ header
-c1, c2, c3 = st.columns([6, 1.4, 1.4], vertical_alignment="center")
+hdr = st.container(key="hdr")
+with hdr:
+    c1, c2, c3 = st.columns([6, 1.4, 1.4], vertical_alignment="center")
 c1.markdown(
     '<div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" '
     'stroke-linecap="round" stroke-linejoin="round"><path d="M5 17v-6l1.7-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.8 1.3L19 11v6"/>'
@@ -388,7 +446,7 @@ names = ["Upload images", "Detect vehicles", "View analysis"]
 parts = []
 for n, name in enumerate(names, 1):
     state = "done" if n < stage else "active" if n == stage else "todo"
-    parts.append(f'<div class="step {state}"><span class="dot">{n}</span>{name}</div>')
+    parts.append(f'<div class="step {state}"><span class="dot">{n}</span><span class="sl">{name}</span></div>')
 steps_box.markdown('<div class="steps">' + '<span class="line"></span>'.join(parts) + '</div>',
                    unsafe_allow_html=True)
 
@@ -419,25 +477,21 @@ with st.container(border=True):
         st.markdown('<div class="empty">No records yet. Run detection and save the results.</div>',
                     unsafe_allow_html=True)
     else:
-        W = [2.2, 1.1, 1.6, 0.9, 1.3, 1.5, 1.1]
-        with st.container(key="rechead"):
-            for col, name in zip(st.columns(W), ["Image", "Time", "Vehicle type", "Count", "Confidence", "Status", ""]):
-                col.markdown(f'<div class="cell hd">{name}</div>', unsafe_allow_html=True)
+        st.markdown('<div class="rec-head"><div>Image</div><div>Time</div><div>Vehicles</div>'
+                    '<div>Confidence</div><div>Status</div></div>', unsafe_allow_html=True)
 
         for r in rec_df.head(50).itertuples():
             with st.container(key=f"row{r.id}"):
-                cols = st.columns(W, vertical_alignment="center")
-                cols[0].markdown(f'<div class="cell im">{html.escape(stem(r.filename))}</div>', unsafe_allow_html=True)
-                cols[1].markdown(f'<div class="cell">{r.time}</div>', unsafe_allow_html=True)
-                type_html = "".join(f'<div class="li">{html.escape(str(t).capitalize())}</div>'
-                                    for t, n in r.types) or '<div class="li">-</div>'
-                count_html = "".join(f'<div class="li"><b>{n}</b></div>'
-                                     for t, n in r.types) or '<div class="li">0</div>'
-                cols[2].markdown(type_html, unsafe_allow_html=True)
-                cols[3].markdown(count_html, unsafe_allow_html=True)
-                cols[4].markdown(f'<div class="cell">{pct(r.accuracy)}</div>', unsafe_allow_html=True)
-                cols[5].markdown(f'<span class="badge b-{r.status.lower()}">{r.status}</span>', unsafe_allow_html=True)
-                if cols[6].button("Delete", key=f"del{r.id}"):
+                cols = st.columns([1, 1], vertical_alignment="center")
+                vt = "".join(f'<span>{html.escape(str(t).capitalize())} {n}</span>' for t, n in r.types) or "<span>-</span>"
+                cols[0].markdown(
+                    f'<div class="rec"><div class="nm" title="{html.escape(r.filename)}">{html.escape(stem(r.filename))}</div>'
+                    f'<div class="tm"><span class="lb">Time </span>{r.time}</div>'
+                    f'<div class="vt">{vt}</div>'
+                    f'<div class="cf"><span class="lb">Confidence </span>{pct(r.accuracy)}</div>'
+                    f'<div class="st"><span class="badge b-{r.status.lower()}">{r.status}</span></div></div>',
+                    unsafe_allow_html=True)
+                if cols[1].button("Delete", key=f"del{r.id}"):
                     delete_record(r.id)
                     for res_ in ss.results.values():     # allow saving it again
                         if res_.get("db_id") == r.id:
@@ -543,5 +597,8 @@ with st.container(border=True):
         a, b = st.columns(2)
         a.image(pics["busy"])
         b.image(pics["cong"])
-        st.image(pics["daily"])
-        st.image(pics["heat"])
+        st.markdown('<div class="hint">Swipe sideways to see the full chart</div>', unsafe_allow_html=True)
+        for key in ("daily", "heat"):
+            b64 = base64.b64encode(pics[key]).decode()
+            st.markdown(f'<div class="scroll-x"><img alt="{key} chart" src="data:image/png;base64,{b64}"></div>',
+                        unsafe_allow_html=True)
